@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react'
-import { useRecoilValue } from 'recoil'
+import type React from 'react'
+import { useEffect } from 'react'
 
-import type { AppState } from '../dataStructure'
-import { recoilState, LocalStorageKey } from '../dataStructure'
+import { LocalStorageKey, useAppStateStore } from '../dataStructure'
 
 import Copyright from './Copyright'
 import NewTodoInput from './NewTodoInput'
@@ -11,7 +10,7 @@ import TodoList from './TodoList'
 import UnderBar from './UnderBar'
 
 const TodoMVC: React.FC = () => {
-  const appState = useRecoilValue<AppState>(recoilState)
+  const appState = useAppStateStore((state) => state.appState)
 
   // if appState has changes, save it LocalStorage.
   useEffect((): void => {

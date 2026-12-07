@@ -1,8 +1,7 @@
 import ReactDOM from 'react-dom/client'
-import { RecoilRoot } from 'recoil'
 
 import App from './App'
-import { recoilState } from './dataStructure'
+import { useAppStateStore } from './dataStructure'
 
 it('renders without crashing', () => {
   const todo = {
@@ -26,16 +25,10 @@ it('renders without crashing', () => {
   }
   const div = document.createElement('div')
 
+  useAppStateStore.setState({ appState: todo })
+
   const root = ReactDOM.createRoot(div)
-  root.render(
-    <RecoilRoot
-      initializeState={({ set }) => {
-        set(recoilState, todo)
-      }}
-    >
-      <App path="/" />
-    </RecoilRoot>,
-  )
+  root.render(<App />)
 
   root.unmount()
 })

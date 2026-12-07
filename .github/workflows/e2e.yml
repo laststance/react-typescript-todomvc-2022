@@ -10,21 +10,19 @@ jobs:
   cypress-E2E:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3 # If you're using actions/checkout@v3 you must set persist-credentials to false in most cases for the deployment to work correctly.
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18
-      - uses: pnpm/action-setup@v2
+          node-version: '26.12.1'
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         with:
-          version: 8
-          run_install: true
-      - uses: cypress-io/github-action@v5
+          run_install: false
+      - uses: cypress-io/github-action@v7
         with:
           start: pnpm run start
           wait-on: 'http://localhost:3000'
-          # the entire command will automatically be prefixed with "npm"
-          # and we need the second "npm" to execute "cypress run ..." command line
+          # Cypress constructs: npx percy exec -- npx cypress run
           command-prefix: 'percy exec -- npx'
         env:
           PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}

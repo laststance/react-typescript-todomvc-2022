@@ -1,14 +1,12 @@
 import { fireEvent, screen } from '@testing-library/react'
-import React from 'react'
-import { useRecoilState } from 'recoil'
 
 import type { AppState } from '../../../dataStructure'
-import { recoilState } from '../../../dataStructure'
+import { useAppStateStore } from '../../../dataStructure'
 import { TestRenderer } from '../../../testUtil'
 
 import Item from './index'
 
-const initialRecoilState: AppState = {
+const initialAppState: AppState = {
   todoList: [
     {
       id: '8btxpD9kDBlo',
@@ -19,7 +17,7 @@ const initialRecoilState: AppState = {
 }
 
 const App = () => {
-  const [appState] = useRecoilState<AppState>(recoilState)
+  const appState = useAppStateStore((state) => state.appState)
   if (appState.todoList.length === 0) return null
   return (
     <div>
@@ -29,25 +27,21 @@ const App = () => {
 }
 
 test('should each initialAppstate todo object value is set to Item element', () => {
-  TestRenderer(
-    <Item todo={initialRecoilState.todoList[0]} />,
-    initialRecoilState,
-  )
+  TestRenderer(<Item todo={initialAppState.todoList[0]} />, initialAppState)
 
   expect(screen.getByTestId('todo-item')).toBeInTheDocument()
 
   expect(
-    (screen.getByTestId('todo-item-complete-check') as HTMLInputElement)
-      .checked,
+    screen.getByTestId<HTMLInputElement>('todo-item-complete-check').checked,
   ).toBe(false)
   expect(screen.getByTestId('todo-body-text')).toHaveTextContent('cut tomato')
-  expect(
-    (screen.getByTestId('todo-edit-input') as HTMLInputElement).value,
-  ).toBe('cut tomato')
+  expect(screen.getByTestId<HTMLInputElement>('todo-edit-input').value).toBe(
+    'cut tomato',
+  )
 })
 
 test('should set css classes correctly', () => {
-  TestRenderer(<App />, initialRecoilState)
+  TestRenderer(<App />, initialAppState)
 
   // when not.completed & not.onEdit, SwitchStyle doesn't show .completed .editting selectors
   expect(screen.getByTestId('todo-item')).not.toHaveClass('completed')
@@ -55,27 +49,25 @@ test('should set css classes correctly', () => {
 })
 
 test('should work todo completed checkbox', () => {
-  TestRenderer(<App />, initialRecoilState)
+  TestRenderer(<App />, initialAppState)
 
   // click complete checkbox then should appear completed class
   fireEvent.click(screen.getByTestId('todo-item-complete-check'))
   expect(
-    (screen.getByTestId('todo-item-complete-check') as HTMLInputElement)
-      .checked,
+    screen.getByTestId<HTMLInputElement>('todo-item-complete-check').checked,
   ).toBe(true)
   expect(screen.getByTestId('todo-item')).toHaveClass('completed')
 
   // should working as toggle
   fireEvent.click(screen.getByTestId('todo-item-complete-check'))
   expect(
-    (screen.getByTestId('todo-item-complete-check') as HTMLInputElement)
-      .checked,
+    screen.getByTestId<HTMLInputElement>('todo-item-complete-check').checked,
   ).toBe(false)
   expect(screen.getByTestId('todo-item')).not.toHaveClass('completed')
 })
 
 test('should work edit mode and toggle show/hide', () => {
-  TestRenderer(<App />, initialRecoilState)
+  TestRenderer(<App />, initialAppState)
   // by default, edit input form is not visible
   // expect(screen.getByTestId('todo-edit-input')).not.toBeVisible() this is styled-component@v6 specifc bug, doesn't apply "display:none" property
   // click todo text label, then focus and enable todo text edit code
@@ -111,7 +103,7 @@ test('should work edit mode and toggle show/hide', () => {
 })
 
 test('delete todo item', () => {
-  TestRenderer(<App />, initialRecoilState)
+  TestRenderer(<App />, initialAppState)
 
   // click delete button, then todo item is removed
   expect(screen.getByTestId('todo-item')).toBeInTheDocument()

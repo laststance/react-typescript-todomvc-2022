@@ -1,14 +1,14 @@
-import React from 'react'
-import { useRecoilState } from 'recoil'
+import type React from 'react'
 
-import type { AppState, Todo } from '../../dataStructure'
-import { recoilState } from '../../dataStructure'
+import type { Todo } from '../../dataStructure'
+import { useAppStateStore } from '../../dataStructure'
 
 import FilterLink from './FilterLink'
 import { Layout } from './style'
 
 const UnderBar: React.FC = () => {
-  const [appState, setAppState] = useRecoilState<AppState>(recoilState)
+  const appState = useAppStateStore((state) => state.appState)
+  const setAppState = useAppStateStore((state) => state.setAppState)
   const completed: number = appState.todoList.filter(t => t.completed === true).length /* eslint-disable-line prettier/prettier */
   const backlog: number = appState.todoList.filter(t => t.completed === false).length /* eslint-disable-line prettier/prettier */
 
