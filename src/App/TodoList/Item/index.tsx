@@ -1,8 +1,8 @@
-import React, { useState, createRef, useEffect } from 'react'
-import { useRecoilState } from 'recoil'
+import type React from 'react'
+import { useState, createRef, useEffect } from 'react'
 
-import type { AppState, Todo, TodoListType } from '../../../dataStructure'
-import { recoilState } from '../../../dataStructure'
+import type { Todo, TodoListType } from '../../../dataStructure'
+import { useAppStateStore } from '../../../dataStructure'
 
 import { Layout } from './style'
 
@@ -15,7 +15,8 @@ interface State {
 }
 
 const Item: React.FC<Props> = ({ todo }) => {
-  const [appState, setAppState] = useRecoilState<AppState>(recoilState)
+  const appState = useAppStateStore((state) => state.appState)
+  const setAppState = useAppStateStore((state) => state.setAppState)
   const editInput = createRef<HTMLInputElement>()
   const init: State = { onEdit: false }
   const [state, setState] = useState(init)

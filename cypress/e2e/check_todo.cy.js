@@ -7,7 +7,7 @@ context('Check Todo', () => {
     it('remain task counter can display correct number', () => {
       cy.get('[data-cy=remaining-uncompleted-todo-count]').should(
         'contain',
-        '3'
+        '3',
       )
     })
     it('does not show "Clear cmpleted" button on footer', () => {

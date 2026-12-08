@@ -1,5 +1,4 @@
-import type { RecoilState } from 'recoil'
-import { atom } from 'recoil'
+import { create } from 'zustand'
 
 export type Routes = '/' | '/active' | '/completed'
 
@@ -13,6 +12,11 @@ export type TodoListType = Todo[]
 
 export interface AppState {
   todoList: TodoListType
+}
+
+interface AppStateStore {
+  appState: AppState
+  setAppState: (appState: AppState) => void
 }
 
 export enum LocalStorageKey {
@@ -35,7 +39,7 @@ function LoadAppStateFromLocalStorage(): AppState {
   return BlankAppState
 }
 
-export const recoilState: RecoilState<AppState> = atom({
-  default: LoadAppStateFromLocalStorage(),
-  key: 'initialAppState',
-})
+export const useAppStateStore = create<AppStateStore>()((set) => ({
+  appState: LoadAppStateFromLocalStorage(),
+  setAppState: (appState): void => set({ appState }),
+}))

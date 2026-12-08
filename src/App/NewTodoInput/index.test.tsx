@@ -1,5 +1,4 @@
 import { fireEvent } from '@testing-library/react'
-import React from 'react'
 
 import { TestRenderer } from '../../testUtil'
 
@@ -26,10 +25,10 @@ test('should be render <TodoTextInput/>', () => {
   expect(input.value).toBe('tidying my room')
 
   // submit
-  fireEvent.keyPress(input, {
+  fireEvent.keyDown(input, {
     charCode: 13,
     code: 13,
-    key: 'Enter', // I had issue that doesn't trigger keyPress event relevant charCode. https://github.com/testing-library/react-testing-library/issues/269
+    key: 'Enter', // I had issue that doesn't trigger the keyboard event relevant charCode. https://github.com/testing-library/react-testing-library/issues/269
   })
 
   // text cleard

@@ -1,0 +1,17 @@
+packages:
+  - .
+
+# pnpm 11+ reads allowBuilds; keep onlyBuiltDependencies for older pnpm clients.
+allowBuilds:
+  '@parcel/watcher': true
+  '@percy/core': true
+  '@swc/core': true
+  cypress: true
+  protobufjs: true
+
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - '@percy/core'
+  - '@swc/core'
+  - cypress
+  - protobufjs

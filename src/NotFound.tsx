@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 
 const css: React.CSSProperties = {
   alignItems: 'center',

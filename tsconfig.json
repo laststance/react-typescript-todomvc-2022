@@ -6,7 +6,7 @@
       "vite/client",
       "@types/jest"
     ],
-    "target": "es2020",
+    "target": "es2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -15,7 +15,7 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
@@ -25,6 +25,7 @@
   "include": [
     "src",
     "cypress",
+    "cypress.config.ts",
     "vite.config.ts",
     "jest.config.js",
     "jest/fileTransformer.js"

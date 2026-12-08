@@ -1,17 +1,17 @@
 import type { ReactElement } from 'react'
-import React from 'react'
+import type React from 'react'
 import { useLocation } from 'react-router-dom'
-import { useRecoilState } from 'recoil'
 
-import type { AppState, Todo } from '../../dataStructure'
-import { recoilState } from '../../dataStructure'
+import type { Todo } from '../../dataStructure'
+import { useAppStateStore } from '../../dataStructure'
 
 import Item from './Item'
 import { Layout } from './style'
 
 const TodoList: React.FC = () => {
   const { pathname } = useLocation()
-  const [appState, setAppState] = useRecoilState<AppState>(recoilState)
+  const appState = useAppStateStore((state) => state.appState)
+  const setAppState = useAppStateStore((state) => state.setAppState)
 
   function toggleAllCheckbox(e: React.ChangeEvent<HTMLInputElement>): void { /* eslint-disable-line prettier/prettier */
     // reverse all todo.completed: boolean flag

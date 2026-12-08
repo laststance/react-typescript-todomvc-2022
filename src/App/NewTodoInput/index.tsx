@@ -1,15 +1,16 @@
-import React, { createRef } from 'react'
-import { useRecoilState } from 'recoil'
+import type React from 'react'
+import { createRef } from 'react'
 
-import type { AppState, Todo } from '../../dataStructure'
-import { recoilState } from '../../dataStructure'
+import type { Todo } from '../../dataStructure'
+import { useAppStateStore } from '../../dataStructure'
 import { UUID } from '../../functions'
 
 import { Layout } from './style'
 
 const NewTodoTextInput: React.FC = () => {
-  const [appState, setAppState] = useRecoilState<AppState>(recoilState)
-  const textInput: React.RefObject<HTMLInputElement> =
+  const appState = useAppStateStore((state) => state.appState)
+  const setAppState = useAppStateStore((state) => state.setAppState)
+  const textInput: React.RefObject<HTMLInputElement | null> =
     createRef<HTMLInputElement>()
 
   function addTodo(e: React.KeyboardEvent<HTMLInputElement>): void {
@@ -39,7 +40,7 @@ const NewTodoTextInput: React.FC = () => {
           className="new-todo"
           placeholder="What needs to be done?"
           ref={textInput}
-          onKeyPress={(e: React.KeyboardEvent<HTMLInputElement>) => addTodo(e)}
+          onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => addTodo(e)}
           data-testid="new-todo-input-text"
           data-cy="new-todo-input-text"
           // eslint-disable-next-line jsx-a11y/no-autofocus
